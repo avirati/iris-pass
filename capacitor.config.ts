@@ -12,6 +12,9 @@ const config: CapacitorConfig = {
       keystorePath: process.env.APK_KEYSTORE_PATH,
       keystorePassword: process.env.APK_KEYSTORE_PASS,
       releaseType: 'APK',
+      // jarsigner only adds a v1 signature, which Android 11+ rejects for
+      // apps targeting SDK 30 and above
+      signingType: 'apksigner',
     },
   },
 };
