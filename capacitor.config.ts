@@ -6,6 +6,9 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   bundledWebRuntime: false,
   android: {
+    // Targeting API 36 enforces edge-to-edge on Android 16; keep the WebView
+    // clear of the status and navigation bars on Android 15+.
+    adjustMarginsForEdgeToEdge: 'auto',
     buildOptions: {
       keystoreAlias: process.env.APK_KEYSTORE_ALIAS,
       keystoreAliasPassword: process.env.APK_KEYSTORE_ALIAS_PASS,
